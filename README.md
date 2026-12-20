@@ -20,3 +20,9 @@ strap its history has been collected, so whichever device syncs holds that stret
 swift test
 xcodegen generate
 ```
+
+## Licence
+
+StrapBridge is free software under the [GNU General Public License, version 3](LICENSE): you may use,
+change and share it, and anything you share that is built from it must be shared under the same licence.
+It isn't made by or affiliated with WHOOP, and it isn't a medical device.
