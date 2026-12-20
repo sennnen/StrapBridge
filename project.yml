@@ -1,0 +1,29 @@
+name: StrapBridge
+options:
+  bundleIdPrefix: com.sennnen
+  deploymentTarget: { iOS: "18.0" }
+packages:
+  StrapBridge: { path: . }
+targets:
+  StrapBridge:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - { package: StrapBridge, product: StrapLink }
+      - { sdk: HealthKit.framework }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sennnen.strapbridge
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: App/StrapBridge.entitlements
+    info:
+      path: build/Info.plist
+      properties:
+        CFBundleDisplayName: StrapBridge
+        UILaunchScreen: {}
+        UIBackgroundModes: [bluetooth-central]
+        NSBluetoothAlwaysUsageDescription: StrapBridge uses Bluetooth to sync your strap.
+        NSHealthUpdateUsageDescription: StrapBridge saves your strap's readings to Health.
+        NSHealthShareUsageDescription: Your age is used for effort and workouts. Your sex and weight are used for calories.
